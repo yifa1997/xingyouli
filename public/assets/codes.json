@@ -1,0 +1,155 @@
+{
+  "codes": [
+    {
+      "game": "ww",
+      "code": "MINGCHAO666",
+      "end": 0,
+      "tag": "礼包码",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "NEWFEDERATION",
+      "end": 1797177540,
+      "tag": "4.0 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "CHAPTEROFTHEYEAR",
+      "end": 1797177540,
+      "tag": "4.0 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "MECHREADY",
+      "end": 1797177540,
+      "tag": "4.0 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "TRAINOFSOULS",
+      "end": 1794153540,
+      "tag": "3.8 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "BLOOMINGFLOWERS",
+      "end": 1794153540,
+      "tag": "3.8 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ww",
+      "code": "SCHOOLLIFE",
+      "end": 1794153540,
+      "tag": "3.8 前瞻",
+      "link": "https://gachage.win/zh/wuwa/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "sp",
+      "code": "SILVERPALACE1214",
+      "end": 1797868740,
+      "tag": "公测前瞻",
+      "link": "https://gachage.win/zh/silverpalace/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ys",
+      "code": "yuanshen",
+      "end": 0,
+      "tag": "礼包码",
+      "link": "https://gachage.win/zh/genshin/codes/",
+      "source": "社区收录",
+      "official": false,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ys",
+      "code": "她所眷爱的世界",
+      "end": 1796616000,
+      "tag": "7.3 前瞻",
+      "link": "https://www.miyoushe.com/ys/article/79996035",
+      "source": "米游社",
+      "official": true,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ys",
+      "code": "冰之女皇安娜丝塔夏",
+      "end": 1796616000,
+      "tag": "7.3 前瞻",
+      "link": "https://www.miyoushe.com/ys/article/79996035",
+      "source": "米游社",
+      "official": true,
+      "first": 1797663270,
+      "seen": 1797751216
+    },
+    {
+      "game": "ys",
+      "code": "冬宫侍影达妮卡",
+      "end": 1796616000,
+      "tag": "7.3 前瞻",
+      "link": "https://www.miyoushe.com/ys/article/79996035",
+      "source": "米游社",
+      "official": true,
+      "first": 1797663270,
+      "seen": 1797751216
+    }
+  ],
+  "sync": {
+    "ww": 1797751216,
+    "sp": 1797751216,
+    "ys": 1797751216
+  },
+  "streams": {
+    "ww": {
+      "start": 1796986800,
+      "posted": 1796185000,
+      "version": "4.0",
+      "link": "https://www.kurobbs.com/mc/post/1577659770143674368"
+    },
+    "ys": {
+      "start": 1796616000,
+      "posted": 1796389212,
+      "version": "7.3",
+      "link": "https://www.miyoushe.com/ys/article/79995848"
+    }
+  }
+}

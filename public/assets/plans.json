@@ -1,0 +1,854 @@
+{
+  "games": {
+    "ww": {
+      "currency": "星声",
+      "tickets": [
+        "浮金波纹",
+        "铸潮波纹",
+        "唤声涡纹"
+      ],
+      "pass": [
+        "先约电台 · 付费增量",
+        680,
+        5,
+        0,
+        2
+      ],
+      "room": "27354807",
+      "forecast": [
+        "4.1",
+        "2027-01-22T19:00",
+        "按 4.0 前瞻后 42 天、同一时刻推算。"
+      ],
+      "versions": [
+        {
+          "v": "3.8",
+          "start": "2026-11-12",
+          "end": "2026-12-22",
+          "daily": 60,
+          "rows": [
+            [
+              "周度游历 · 6 周",
+              960
+            ],
+            [
+              "逆境深塔与冥歌海墟 · 各 1 期",
+              1600
+            ],
+            [
+              "第二索拉与梦野寻奇",
+              1500
+            ],
+            [
+              "风之所向",
+              300
+            ],
+            [
+              "维护补偿与下版前瞻码",
+              600
+            ],
+            [
+              "其余活动、任务及探索估算",
+              3140
+            ],
+            [
+              "昔梦赠礼",
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              "商店兑换",
+              0,
+              7,
+              7,
+              7
+            ],
+            [
+              "免费电台及其他常驻券",
+              0,
+              0,
+              0,
+              10
+            ]
+          ],
+          "note": "全勤估算，其他任务和活动按社区总量扣除已列项目。商店兑换需要足够残振珊瑚。不计累计抽取返还。",
+          "sources": [
+            [
+              "3.8 资源统计",
+              "https://www.vszh.cn/article/1473873.html"
+            ],
+            [
+              "票券分类",
+              "https://www.taptap.cn/moment/874366583370156466"
+            ]
+          ],
+          "dateStatus": "forecast",
+          "evidence": {
+            "周度游历 · 6 周": {
+              "status": "forecast"
+            },
+            "逆境深塔与冥歌海墟 · 各 1 期": {
+              "status": "forecast"
+            },
+            "第二索拉与梦野寻奇": {
+              "status": "forecast"
+            },
+            "风之所向": {
+              "status": "forecast"
+            },
+            "维护补偿与下版前瞻码": {
+              "status": "forecast"
+            },
+            "其余活动、任务及探索估算": {
+              "status": "forecast"
+            },
+            "昔梦赠礼": {
+              "status": "forecast"
+            },
+            "商店兑换": {
+              "status": "forecast"
+            },
+            "免费电台及其他常驻券": {
+              "status": "forecast"
+            }
+          }
+        },
+        {
+          "v": "4.0",
+          "start": "2026-12-22",
+          "end": "2027-02-02",
+          "daily": 60,
+          "partial": true,
+          "rows": [
+            [
+              "周度游历 · 6 周",
+              960,
+              0,
+              0,
+              0
+            ],
+            [
+              "逆境深塔 2 期与冥歌海墟 1 期",
+              2400,
+              0,
+              0,
+              0
+            ],
+            [
+              "版本维护补偿",
+              300,
+              0,
+              0,
+              0
+            ],
+            [
+              "去见证吧，新联邦的明日",
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              "方块对决·命运博弈",
+              1200,
+              0,
+              0,
+              0
+            ],
+            [
+              "终焉矩阵·心明魇灭（第一阶段）",
+              400,
+              0,
+              0,
+              0
+            ],
+            [
+              "旷野赠礼",
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              "布法罗淘金记",
+              500,
+              0,
+              0,
+              0
+            ],
+            [
+              "新邦旧痕",
+              210,
+              0,
+              0,
+              0
+            ],
+            [
+              "新联邦·启幕邀约",
+              300,
+              0,
+              0,
+              0
+            ],
+            [
+              "铠影跃升",
+              300,
+              0,
+              0,
+              0
+            ],
+            [
+              "昔影寻踪",
+              400,
+              0,
+              0,
+              0
+            ],
+            [
+              "壳中之梦",
+              800,
+              0,
+              0,
+              0
+            ],
+            [
+              "战域交锋",
+              500,
+              0,
+              0,
+              0
+            ],
+            [
+              "踏潮探历·布法罗山脉",
+              400,
+              0,
+              0,
+              5
+            ],
+            [
+              "商店兑换 · 参考上期",
+              0,
+              7,
+              7,
+              7
+            ],
+            [
+              "免费电台 · 参考上期",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "地图宝箱与成就（不含上述探索活动）",
+              3000,
+              0,
+              0,
+              0
+            ],
+            [
+              "下版本前瞻兑换码",
+              300,
+              0,
+              0,
+              0
+            ]
+          ],
+          "note": "4.0 起止日期、活动奖励已按 12 月 19 日官号版本资讯长图核对。周度与高难按全勤满额，探索、前瞻兑换码及商店等待后续核实。圆梦调音含最多 30 张捕梦波纹，须累计联动唤取并继承 3.4 领取进度，单独列示，不计普通资源。付费礼包不计入。",
+          "sources": [
+            [
+              "4.0 官方版本资讯（B站）",
+              "https://www.bilibili.com/opus/1283490849065271304"
+            ],
+            [
+              "版本维护及探索参考",
+              "https://post.smzdm.com/p/ak8oz9l4/"
+            ]
+          ],
+          "dateStatus": "official",
+          "evidence": {
+            "周度游历 · 6 周": {
+              "status": "regular"
+            },
+            "逆境深塔 2 期与冥歌海墟 1 期": {
+              "status": "regular"
+            },
+            "版本维护补偿": {
+              "status": "forecast"
+            },
+            "去见证吧，新联邦的明日": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "方块对决·命运博弈": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "终焉矩阵·心明魇灭（第一阶段）": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "旷野赠礼": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "布法罗淘金记": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "新邦旧痕": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "新联邦·启幕邀约": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "铠影跃升": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "昔影寻踪": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "壳中之梦": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "战域交锋": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "踏潮探历·布法罗山脉": {
+              "status": "official",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            },
+            "商店兑换 · 参考上期": {
+              "status": "forecast"
+            },
+            "免费电台 · 参考上期": {
+              "status": "forecast"
+            },
+            "地图宝箱与成就（不含上述探索活动）": {
+              "status": "forecast"
+            },
+            "下版本前瞻兑换码": {
+              "status": "forecast"
+            }
+          },
+          "conditional": [
+            {
+              "name": "圆梦调音",
+              "amount": "捕梦波纹 ×30（累计唤取返还上限）",
+              "source": "https://www.bilibili.com/opus/1283490849065271304"
+            }
+          ]
+        },
+        {
+          "v": "4.1",
+          "start": "2027-02-02",
+          "end": "2027-03-16",
+          "daily": 60,
+          "partial": true,
+          "isForecast": true,
+          "dateStatus": "forecast",
+          "rows": [
+            [
+              "周度游历 · 6 周",
+              960
+            ],
+            [
+              "逆境深塔 1 期与冥歌海墟 2 期",
+              2400
+            ],
+            [
+              "终焉矩阵 · 阶段奖励",
+              400
+            ],
+            [
+              "版本维护补偿",
+              300
+            ],
+            [
+              "下版本前瞻兑换码",
+              300
+            ],
+            [
+              "商店兑换 · 参考上期",
+              0,
+              7,
+              7,
+              7
+            ],
+            [
+              "免费电台 · 参考上期",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "签到奖励 · 参考上期",
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              "未公布活动奖励 · 参考上期",
+              2400
+            ]
+          ],
+          "evidence": {
+            "周度游历 · 6 周": {
+              "status": "forecast"
+            },
+            "逆境深塔 1 期与冥歌海墟 2 期": {
+              "status": "forecast"
+            },
+            "终焉矩阵 · 阶段奖励": {
+              "status": "forecast"
+            },
+            "版本维护补偿": {
+              "status": "forecast"
+            },
+            "下版本前瞻兑换码": {
+              "status": "forecast"
+            },
+            "商店兑换 · 参考上期": {
+              "status": "forecast"
+            },
+            "免费电台 · 参考上期": {
+              "status": "forecast"
+            },
+            "签到奖励 · 参考上期": {
+              "status": "forecast"
+            },
+            "未公布活动奖励 · 参考上期": {
+              "status": "forecast"
+            }
+          },
+          "note": "起止日期按相邻版本周期推算，常规收入按全勤和满奖励计算。未公布的地图、任务及特别福利尚未计入，活动奖励会随官宣逐步替换。",
+          "sources": [
+            [
+              "4.0 官方版本资讯（B站）",
+              "https://www.bilibili.com/opus/1283490849065271304"
+            ]
+          ],
+          "basedOn": "4.0"
+        }
+      ]
+    },
+    "ys": {
+      "currency": "原石",
+      "tickets": [
+        "纠缠之缘",
+        "武器专用券",
+        "相遇之缘"
+      ],
+      "pass": [
+        "珍珠纪行 · 付费增量",
+        680,
+        4
+      ],
+      "room": "21987615",
+      "forecast": [
+        "7.4",
+        "2027-01-15T20:00",
+        "按 7.3 前瞻后 42 天、同一时刻推算。"
+      ],
+      "versions": [
+        {
+          "v": "7.3",
+          "start": "2026-12-16",
+          "end": "2027-01-27",
+          "daily": 60,
+          "rows": [
+            [
+              "深境螺旋与幻想真境剧诗",
+              1800
+            ],
+            [
+              "幽境危战",
+              450
+            ],
+            [
+              "版本维护与问题修复",
+              600
+            ],
+            [
+              "前瞻兑换码 · 预计",
+              300
+            ],
+            [
+              "签到与网页活动",
+              280
+            ],
+            [
+              "且试身手",
+              80
+            ],
+            [
+              "任务与成就",
+              740,
+              2
+            ],
+            [
+              "风之歌与花之名",
+              960
+            ],
+            [
+              "详寻殊异之理",
+              420
+            ],
+            [
+              "战策承总 · 悬识攻研",
+              420
+            ],
+            [
+              "人气奇域",
+              60
+            ],
+            [
+              "星尘商店兑换",
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              "免费纪行",
+              60,
+              0,
+              0,
+              5
+            ]
+          ],
+          "note": "按全勤和全奖励估算。商店兑换需足够星尘。纠缠之缘可用于角色或武器祈愿，合计只算一次。",
+          "sources": [
+            [
+              "7.3 资源统计",
+              "https://m.ali213.net/news/gl2612/1836215.html"
+            ],
+            [
+              "版本公告",
+              "https://ys.mihoyo.com/main/news/detail/168367"
+            ]
+          ],
+          "dateStatus": "forecast",
+          "evidence": {
+            "深境螺旋与幻想真境剧诗": {
+              "status": "forecast"
+            },
+            "幽境危战": {
+              "status": "forecast"
+            },
+            "版本维护与问题修复": {
+              "status": "forecast"
+            },
+            "前瞻兑换码 · 预计": {
+              "status": "forecast"
+            },
+            "签到与网页活动": {
+              "status": "forecast"
+            },
+            "且试身手": {
+              "status": "forecast"
+            },
+            "任务与成就": {
+              "status": "forecast"
+            },
+            "风之歌与花之名": {
+              "status": "forecast"
+            },
+            "详寻殊异之理": {
+              "status": "forecast"
+            },
+            "战策承总 · 悬识攻研": {
+              "status": "forecast"
+            },
+            "人气奇域": {
+              "status": "forecast"
+            },
+            "星尘商店兑换": {
+              "status": "forecast"
+            },
+            "免费纪行": {
+              "status": "forecast"
+            }
+          }
+        },
+        {
+          "v": "7.4",
+          "start": "2027-01-27",
+          "end": "2027-03-10",
+          "daily": 60,
+          "partial": true,
+          "isForecast": true,
+          "dateStatus": "forecast",
+          "rows": [
+            [
+              "深境螺旋与幻想真境剧诗",
+              2800
+            ],
+            [
+              "幽境危战",
+              450
+            ],
+            [
+              "版本维护与问题修复",
+              600
+            ],
+            [
+              "下版本前瞻兑换码",
+              300
+            ],
+            [
+              "星尘商店兑换",
+              0,
+              5,
+              0,
+              5
+            ],
+            [
+              "免费纪行",
+              60,
+              0,
+              0,
+              5
+            ],
+            [
+              "且试身手",
+              80
+            ],
+            [
+              "未公布活动奖励 · 参考上期",
+              1800
+            ]
+          ],
+          "evidence": {
+            "深境螺旋与幻想真境剧诗": {
+              "status": "forecast"
+            },
+            "幽境危战": {
+              "status": "forecast"
+            },
+            "版本维护与问题修复": {
+              "status": "forecast"
+            },
+            "下版本前瞻兑换码": {
+              "status": "forecast"
+            },
+            "星尘商店兑换": {
+              "status": "forecast"
+            },
+            "免费纪行": {
+              "status": "forecast"
+            },
+            "且试身手": {
+              "status": "forecast"
+            },
+            "未公布活动奖励 · 参考上期": {
+              "status": "forecast"
+            }
+          },
+          "note": "起止日期按相邻版本周期推算，常规收入按全勤和满奖励计算。未公布的地图、任务及特别福利尚未计入，活动奖励会随官宣逐步替换。",
+          "sources": [
+            [
+              "7.3 资源统计",
+              "https://m.ali213.net/news/gl2612/1836215.html"
+            ]
+          ],
+          "basedOn": "7.3"
+        }
+      ]
+    },
+    "sp": {
+      "currency": "反应釜晶体",
+      "tickets": [
+        "审视弹",
+        "解谜弹",
+        "演绎弹"
+      ],
+      "pass": [
+        "侦探行令 · 付费增量",
+        680,
+        5,
+        0,
+        2
+      ],
+      "room": "1722167546",
+      "versions": [
+        {
+          "v": "1.0",
+          "start": "2026-12-14",
+          "end": "2027-01-25",
+          "partial": true,
+          "daily": 50,
+          "rows": [
+            [
+              "见面礼邮件 · 共 3 封",
+              0,
+              20,
+              10
+            ],
+            [
+              "开幕签到",
+              0,
+              10
+            ],
+            [
+              "十四日推演",
+              0,
+              10,
+              0,
+              20
+            ],
+            [
+              "预约里程碑",
+              0,
+              0,
+              0,
+              20
+            ],
+            [
+              "成长叙事与升级",
+              2600,
+              0,
+              0,
+              70
+            ],
+            [
+              "公测前瞻兑换码",
+              1600
+            ],
+            [
+              "希尔伯特旅馆 · 6 周",
+              300,
+              0,
+              6
+            ],
+            [
+              "头脑风暴 · 2 期满星估算",
+              1400
+            ],
+            [
+              "侦探行令免费档",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "探索与支线估算",
+              7405
+            ]
+          ],
+          "note": "按公测至 1 月 25 日更新前统计。含开服一次性奖励，需满足领取条件。部分任务、随机奖励和新手折扣未计入。",
+          "sources": [
+            [
+              "开服福利明细",
+              "https://nmiagaming.com/zh-hans/posts/silver-palace-launch-character-pull-guide-is-cinderella-worth-pulling-character-priority-5-star-selector-and-beginner-team-recommendations"
+            ],
+            [
+              "地图统计",
+              "https://www.taptap.cn/moment/880817749654244396"
+            ],
+            [
+              "城中漫游",
+              "https://nod.wiki/zh-cn/silver-palace/wiki?area=daily&sp=training"
+            ],
+            [
+              "月卡",
+              "https://silverpalace.life/zh-hans/database/store/"
+            ]
+          ],
+          "dateStatus": "forecast",
+          "evidence": {
+            "见面礼邮件 · 共 3 封": {
+              "status": "forecast"
+            },
+            "开幕签到": {
+              "status": "forecast"
+            },
+            "十四日推演": {
+              "status": "forecast"
+            },
+            "预约里程碑": {
+              "status": "forecast"
+            },
+            "成长叙事与升级": {
+              "status": "forecast"
+            },
+            "公测前瞻兑换码": {
+              "status": "forecast"
+            },
+            "希尔伯特旅馆 · 6 周": {
+              "status": "forecast"
+            },
+            "头脑风暴 · 2 期满星估算": {
+              "status": "forecast"
+            },
+            "侦探行令免费档": {
+              "status": "forecast"
+            },
+            "探索与支线估算": {
+              "status": "forecast"
+            }
+          }
+        },
+        {
+          "v": "1.1",
+          "start": "2027-01-25",
+          "end": "2027-03-08",
+          "daily": 50,
+          "partial": true,
+          "isForecast": true,
+          "dateStatus": "forecast",
+          "rows": [
+            [
+              "希尔伯特旅馆 · 6 周",
+              300,
+              0,
+              6
+            ],
+            [
+              "头脑风暴 · 周期估算",
+              2100
+            ],
+            [
+              "侦探行令免费档",
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "evidence": {
+            "希尔伯特旅馆 · 6 周": {
+              "status": "forecast"
+            },
+            "头脑风暴 · 周期估算": {
+              "status": "forecast"
+            },
+            "侦探行令免费档": {
+              "status": "forecast"
+            }
+          },
+          "note": "起止日期按相邻版本周期推算，常规收入按全勤和满奖励计算。未公布的地图、任务及特别福利尚未计入，活动奖励会随官宣逐步替换。",
+          "sources": [
+            [
+              "开服福利明细",
+              "https://nmiagaming.com/zh-hans/posts/silver-palace-launch-character-pull-guide-is-cinderella-worth-pulling-character-priority-5-star-selector-and-beginner-team-recommendations"
+            ]
+          ],
+          "basedOn": "1.0"
+        }
+      ]
+    }
+  },
+  "streams": {}
+}

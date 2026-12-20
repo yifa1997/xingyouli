@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" fill="none">
+  <defs>
+    <radialGradient id="sky" cx="76%" cy="45%" r="56%">
+      <stop stop-color="#437693"/><stop offset=".53" stop-color="#193952"/><stop offset="1" stop-color="#0c1424"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="30%" cy="16%" r="86%">
+      <stop stop-color="#f4dfaf"/><stop offset=".28" stop-color="#8fa9b8"/>
+      <stop offset=".65" stop-color="#304c6b"/><stop offset="1" stop-color="#11182c"/>
+    </radialGradient>
+    <pattern id="stars" width="251" height="138" patternUnits="userSpaceOnUse">
+      <path stroke="#fff2cf" stroke-linecap="round" stroke-width="2" d="M18 60h.1M150 92h.1M188 18h.1M108 36h.1M42 117h.1"/>
+      <path stroke="#bcdbff" d="M65 13h1M143 111h1M11 78h1M230 90h1M128 59h1M217 12h1M186 62h1M64 52h1M212 124h1M110 108h1"/>
+    </pattern>
+    <path id="star" d="M0-17Q2-2 15 0 2 2 0 17-2 2-15 0-2-2 0-17" fill="#ffdfa0"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v380H0z"/>
+  <path fill="url(#stars)" opacity=".75" d="M0 0h1440v380H0z"/>
+  <g transform="translate(1050 181) rotate(-18)">
+    <g stroke="#d5e9fa" stroke-opacity=".38">
+      <circle r="155"/><circle r="161" stroke-dasharray="1 6"/>
+      <ellipse rx="368" ry="101"/><ellipse rx="453" ry="41"/>
+      <path d="M-500 0H500M0-250V250" stroke-dasharray="4 8"/>
+    </g>
+    <circle r="113" fill="url(#orb)" stroke="#fde2ad" stroke-opacity=".56"/>
+    <path d="M-324 0a324 36 0 0 0 648 0" stroke="#fbd7a4" stroke-width="3"/>
+    <path d="M-368 0a368 101 0 0 0 736 0" stroke="#d5e9fa" stroke-opacity=".4"/>
+    <circle cx="-240" cy="27" r="14" fill="url(#orb)"/><circle cx="200" cy="-85" r="6" fill="#ffe6b7"/>
+    <use href="#star" x="-155"/><use href="#star" x="155"/>
+  </g>
+  <use href="#star" x="731" y="63"/><use href="#star" x="1301" y="225"/>
+</svg>

@@ -1,0 +1,21 @@
+[Unit]
+Description=Update calendar version forecasts and official Bilibili announcements
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=gamecalendar
+Group=gamecalendar
+WorkingDirectory=/opt/xingyouli
+Environment=OMP_THREAD_LIMIT=1
+ExecStart=/usr/bin/python3 -B scripts/plans.py --no-ocr
+Nice=15
+MemoryMax=280M
+CPUQuota=35%
+TimeoutStartSec=15min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/xingyouli/public/assets

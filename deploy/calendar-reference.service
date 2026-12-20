@@ -1,0 +1,21 @@
+[Unit]
+Description=Refresh versioned role and challenge data for Star Calendar
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=gamecalendar
+Group=gamecalendar
+WorkingDirectory=/opt/xingyouli
+CacheDirectory=calendar-reference
+Environment=CALENDAR_CACHE=/var/cache/calendar-reference
+ExecStart=/usr/bin/python3 -B scripts/nanoka.py --if-changed
+MemoryMax=140M
+CPUQuota=25%
+Nice=16
+TimeoutStartSec=25min
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/xingyouli/public/assets

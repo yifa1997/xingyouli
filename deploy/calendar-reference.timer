@@ -1,0 +1,9 @@
+[Unit]
+Description=Check game reference versions daily
+
+[Timer]
+OnCalendar=*-*-* 06:34:00 Asia/Shanghai
+Persistent=true
+
+[Install]
+WantedBy=timers.target

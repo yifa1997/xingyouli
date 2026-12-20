@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1018" />
+    <title>星游日历 · 二游活动日历</title>
+    <link rel="icon" href="img/mark.svg" />
+    <link rel="preload" href="assets/events.json" as="fetch" crossorigin />
+    <link rel="preload" href="assets/plans.json" as="fetch" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="details.css" />
+    <link rel="stylesheet" href="updates.css" />
+    <script defer src="planner.js"></script>
+    <script defer src="details.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="updates.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="./"><img width="39" height="39" src="img/mark.svg" alt="" />星游日历</a>
+        <nav id="games" aria-label="切换游戏"></nav>
+        <div class="tools">
+          <span class="clock"
+            ><svg><use href="icons.svg#clock-3" /></svg>北京时间 <time id="clock"></time
+          ></span>
+          <button id="favorites" aria-label="我的收藏" title="我的收藏">
+            <svg><use href="icons.svg#star" /></svg>我的收藏
+          </button>
+          <a id="github-star" href="https://github.com/846483283/xingyouli" target="_blank" rel="noopener noreferrer"
+            aria-label="在 GitHub 上为星游日历点 Star（新标签页）" title="在 GitHub 上为星游日历点 Star">
+            <svg aria-hidden="true"><use href="icons.svg#star" /></svg>GitHub
+          </a>
+          <button id="bell" aria-label="通知中心" title="通知中心" aria-haspopup="dialog" aria-controls="updates">
+            <svg aria-hidden="true"><use href="icons.svg#bell" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="hero" aria-label="当期角色卡池"></section>
+      <div class="wrap content">
+        <div id="features"></div>
+        <div class="heading">
+          <h2>
+            <svg><use href="icons.svg#calendar-days" /></svg>活动日历
+          </h2>
+          <span id="date"></span>
+          <div id="modes" class="seg" aria-label="选择视图"></div>
+        </div>
+        <div class="filters">
+          <div id="kinds" aria-label="活动类型"></div>
+          <div class="right">
+            <label
+              ><select id="status" aria-label="活动状态">
+                <option value="open">全部状态</option>
+                <option value="live">进行中</option>
+                <option value="soon">即将开始</option>
+                <option value="ended">已结束</option></select
+              ><svg><use href="icons.svg#chevron-down" /></svg
+            ></label>
+            <button id="sort" aria-label="排序" title="切换排序方式">
+              <svg><use href="icons.svg#arrow-up-down" /></svg><span>默认排序</span>
+            </button>
+          </div>
+        </div>
+        <div id="calendar"></div>
+        <div id="cards" aria-live="polite"><p class="empty">正在读取活动日历…</p></div>
+        <footer id="foot"></footer>
+      </div>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <dialog id="detail" aria-labelledby="detail-name"></dialog>
+    <dialog id="updates" aria-labelledby="updates-title">
+      <div class="updates-head">
+        <h2 id="updates-title">通知中心</h2>
+        <button id="read-all" disabled><svg aria-hidden="true"><use href="icons.svg#check-check" /></svg>全部标为已读</button>
+        <button class="close" aria-label="关闭通知中心" autofocus><svg><use href="icons.svg#x" /></svg></button>
+      </div>
+      <div class="updates-tabs" role="group" aria-label="通知类型">
+        <button data-feed="all" aria-pressed="true">全部</button>
+        <button data-feed="system" aria-pressed="false">系统更新</button>
+        <button data-feed="data" aria-pressed="false">数据拉取</button>
+        <span>北京时间</span>
+      </div>
+      <div id="updates-list" tabindex="0" aria-label="通知时间轴"></div>
+    </dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

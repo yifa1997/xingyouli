@@ -1,0 +1,10 @@
+[Unit]
+Description=Scan official game announcements every 20 minutes
+
+[Timer]
+OnCalendar=*-*-* *:09,29,49:00
+RandomizedDelaySec=30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

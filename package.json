@@ -1,0 +1,14 @@
+{
+  "name": "xingyouli",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/check.cjs && node scripts/updates-test.cjs && node scripts/planner-test.cjs && node scripts/clock-test.cjs && node scripts/month-test.cjs"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.94.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
+  }
+}

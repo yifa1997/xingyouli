@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" fill="#17465c"/>
+  <circle cx="48" cy="48" r="42" stroke="#91e7fc" fill="none" opacity=".55"/>
+  <text x="48" y="68" text-anchor="middle" font-size="48" font-family="sans-serif" font-weight="bold" fill="#91e7fc">鸣</text>
+</svg>
