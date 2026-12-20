@@ -16,7 +16,7 @@ const site = process.argv[2] || 'http://127.0.0.1:5731/'
     await p.clock.install({ time: new Date('2026-12-20T15:00:00+08:00') })
     await p.goto(site)
     const star = p.locator('#github-star:has(+ #bell)')
-    assert.equal(await star.getAttribute('href'), 'https://github.com/846483283/xingyouli')
+    assert.equal(await star.getAttribute('href'), 'https://github.com/yifa1997/xingyouli')
     assert.equal(await star.getAttribute('target'), '_blank')
     await p.click('#bell.unread')
     await p.waitForSelector('.update-item.unread')

@@ -28,7 +28,7 @@ python -m http.server 5731 --bind 127.0.0.1 --directory dist
 ```sh
 sudo apt install git nginx python3 webp
 sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin gamecalendar
-sudo git clone https://github.com/846483283/xingyouli.git /opt/xingyouli
+sudo git clone https://github.com/yifa1997/xingyouli.git /opt/xingyouli
 cd /opt/xingyouli
 sudo chown -R gamecalendar:gamecalendar public/assets
 sudo install -d -m 0755 -o gamecalendar -g gamecalendar /var/www/xingyouli/releases

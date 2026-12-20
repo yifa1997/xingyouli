@@ -1,6 +1,6 @@
 # 星游日历 · 二游活动日历
 
-**[打开在线日历 → yifaup.cn](https://yifaup.cn/)** · [部署指南](docs/deploy.md) · [反馈问题](https://github.com/846483283/xingyouli/issues)
+**[打开在线日历 → yifaup.cn](https://yifaup.cn/)** · [部署指南](docs/deploy.md) · [反馈问题](https://github.com/yifa1997/xingyouli/issues)
 
 一个面向《鸣潮》《原神》《白银之城》国服玩家的活动日历。打开页面就能看到哪些活动快结束了、下一期卡池什么时候开，以及这个版本还能攒多少抽。所有时间统一按北京时间显示。
 
@@ -34,7 +34,7 @@
 只需 Python 3.12，无需安装数据库或前端依赖。在终端运行：
 
 ```sh
-git clone https://github.com/846483283/xingyouli.git
+git clone https://github.com/yifa1997/xingyouli.git
 cd xingyouli
 python -m http.server 5731 --bind 127.0.0.1 --directory public
 ```
