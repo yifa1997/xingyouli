@@ -62,7 +62,75 @@ const site = process.argv[2] || 'http://127.0.0.1:5731/'
     assert.match(await p.innerText('#detail .guide-more-body'), /审视弹/)
     await p.keyboard.press('Escape')
 
-    // 4. HTML escaping & unsafe URL rejection.
+    // 4. Growth materials skill/weapon select controls render without border/height clipping.
+    await p.route('**/assets/roster-ww.json', (r) =>
+      r.fulfill({
+        json: {
+          currency: 2,
+          items: {
+            2: ['贝币', '常规副本'],
+            1001: ['全频战源声核', '残象掉落'],
+          },
+          roles: {
+            '秧秧・玄翎': {
+              id: 1,
+              stars: 5,
+              element: '气动',
+              type: '迅刀',
+              weapon: '天之苍苍',
+              xp: 2438000,
+              stats: [12238, 375, 1198],
+              version: '3.8',
+              upgrade: { 2: 170000, 1001: 12 },
+              skills: {
+                常态攻击: { 2: 500000, 1001: 20 },
+                固有技能与属性节点: { 2: 300000, 1001: 10 },
+              },
+            },
+          },
+          weapons: {
+            天之苍苍: {
+              id: 2,
+              stars: 5,
+              type: '迅刀',
+              atk: 587,
+              version: '3.8',
+              upgrade: { 2: 330000, 1001: 16 },
+            },
+          },
+        },
+      }),
+    )
+    await p.click('nav [data-game=ww]')
+    await p.click('[data-materials=auto]')
+    await p.waitForSelector('#roles')
+    for (const [tabIdx, selectId] of [
+      [1, '#skill-pick'],
+      [2, '#weapon-pick'],
+    ]) {
+      await p.click(`[data-mtab="${tabIdx}"]`)
+      await p.waitForSelector(selectId)
+      const metrics = await p.evaluate((sel) => {
+        const label = document.querySelector('.cost-select')
+        const select = document.querySelector(sel)
+        const ls = getComputedStyle(label)
+        const ss = getComputedStyle(select)
+        return {
+          labelBorder: ls.borderTopWidth,
+          selectHeight: select.getBoundingClientRect().height,
+          fontSize: parseFloat(ss.fontSize),
+          padY: parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom),
+        }
+      }, selectId)
+      assert.equal(metrics.labelBorder, '0px', `${selectId} outer label border`)
+      assert(
+        metrics.selectHeight - metrics.padY >= metrics.fontSize * 1.2,
+        `${selectId} text clipped: ${JSON.stringify(metrics)}`,
+      )
+    }
+    await p.keyboard.press('Escape')
+
+    // 5. HTML escaping & unsafe URL rejection.
     const nowSec = Math.floor(Date.parse('2026-12-20T12:00:00+08:00') / 1000)
     await p.route('**/assets/events.json', (r) =>
       r.fulfill({

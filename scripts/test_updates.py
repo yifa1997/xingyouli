@@ -59,8 +59,13 @@ class PullTest(unittest.TestCase):
             self.assertEqual(len(result), len(sources))
             self.assertEqual(len({v["id"] for v in result}), len(sources))
             self.assertTrue(
-                all(v["type"] == "data" and v["at"].endswith("+08:00") for v in result)
+                all(
+                    v["type"] == "data" and v["at"].endswith("+08:00") and isinstance(v.get("target"), dict)
+                    for v in result
+                )
             )
+            ev_entry = next(v for v in result if "活动排期" in v["title"])
+            self.assertEqual(ev_entry["target"], {"kind": "event", "game": "ww", "ids": ["ww-1"]})
 
 
 if __name__ == "__main__":

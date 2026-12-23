@@ -91,7 +91,12 @@ class GuideExtractionTests(unittest.TestCase):
                 "sub": "休闲活动",
                 "start": 1000000,
                 "end": 2000000,
-                "guide": {"sections": [{"title": "活动说明", "items": ["使用游戏方块和对手进行游戏。"]}]},
+                "guide": {
+                    "sections": [
+                        {"title": "活动说明", "items": ["使用游戏方块和对手进行游戏。"]},
+                        {"title": "累计奖励", "items": ["累计 20 次：捕梦波纹×2"]},
+                    ]
+                },
             },
             {
                 "id": "ww-matrix-2",
@@ -186,11 +191,51 @@ class GuideExtractionTests(unittest.TestCase):
         self.assertEqual(events[2]["guide"]["source"]["url"], "https://www.bilibili.com/opus/333")
         self.assertEqual(len(detail_calls), 2)
 
-        # Second run with previous_events reuses cached post without calling detail again.
+        # Second run with previous_events reuses cached post and stays 100% idempotent.
         previous = json.loads(json.dumps(events))
+        fresh_round = [
+            {
+                "id": "ww-1",
+                "game": "ww",
+                "kind": "event",
+                "name": "方块对决・命运博弈",
+                "sub": "休闲活动",
+                "start": 1000000,
+                "end": 2000000,
+                "guide": {
+                    "sections": [
+                        {"title": "活动说明", "items": ["使用游戏方块和对手进行游戏。"]},
+                        {"title": "累计奖励", "items": ["累计 20 次：捕梦波纹×2"]},
+                    ]
+                },
+            },
+            {
+                "id": "ww-matrix-2",
+                "game": "ww",
+                "kind": "challenge",
+                "series": "matrix",
+                "name": "终焉矩阵",
+                "sub": "第二周期 · 险境强袭",
+                "start": 1000000,
+                "end": 1200000,
+                "guide": guides.challenge_guide("ww", "matrix"),
+            },
+            {
+                "id": "ww-matrix-3",
+                "game": "ww",
+                "kind": "challenge",
+                "series": "matrix",
+                "name": "终焉矩阵",
+                "sub": "第三周期 · 心明魇灭",
+                "start": 1100000,
+                "end": 2000000,
+                "guide": guides.challenge_guide("ww", "matrix"),
+            },
+        ]
         detail_calls.clear()
-        guides.enrich_from_bilibili(events, previous_events=previous, fetch_fn=fake_fetch, pages=1)
+        guides.enrich_from_bilibili(fresh_round, previous_events=previous, fetch_fn=fake_fetch, pages=1)
         self.assertEqual(detail_calls, [])
+        self.assertEqual(fresh_round, previous)
 
         # Transient Bilibili failure preserves previously attached dynamic source.
         def failing_fetch(_req):
@@ -205,7 +250,12 @@ class GuideExtractionTests(unittest.TestCase):
                 "sub": "休闲活动",
                 "start": 1000000,
                 "end": 2000000,
-                "guide": {"sections": [{"title": "活动说明", "items": ["使用游戏方块和对手进行游戏。"]}]},
+                "guide": {
+                    "sections": [
+                        {"title": "活动说明", "items": ["使用游戏方块和对手进行游戏。"]},
+                        {"title": "累计奖励", "items": ["累计 20 次：捕梦波纹×2"]},
+                    ]
+                },
             }
         ]
         guides.enrich_from_bilibili(fresh, previous_events=previous, fetch_fn=failing_fetch, pages=1)

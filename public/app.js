@@ -846,6 +846,88 @@ function reset() {
   $('#status').value = 'open'
   order = 0
 }
+function navigateTo(target) {
+  if (!target || typeof target !== 'object') return
+  const targetGame = target.game && Object.hasOwn(games, target.game) ? target.game : null
+  if (targetGame && targetGame !== game) {
+    game = targetGame
+    save('game', game)
+    hero = 0
+    reset()
+  }
+  if ($('#updates')?.open) $('#updates').close()
+  if (panel.open) panel.close()
+  if ($('#detail').open) $('#detail').close()
+
+  if (target.kind === 'event') {
+    const ev =
+      (target.id && events.find((e) => e.id === target.id)) ||
+      (target.series &&
+        events
+          .filter((e) => e.game === game && e.series === target.series)
+          .sort(
+            (a, b) =>
+              Number(state(a) === 'ended') - Number(state(b) === 'ended') ||
+              (target.sub ? Number(!a.sub.includes(target.sub)) - Number(!b.sub.includes(target.sub)) : 0) ||
+              a.start - b.start,
+          )[0])
+    if (ev) {
+      if (ev.game !== game) {
+        game = ev.game
+        save('game', game)
+        hero = 0
+      }
+      reset()
+      if (state(ev) === 'ended') $('#status').value = 'ended'
+      const sectionId = game + '-' + groupFor(ev)
+      expanded[sectionId] = true
+      save('sections', expanded)
+      render()
+      showDetail(ev.id)
+      return
+    }
+    reset()
+    render()
+    $('#cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    toast('该活动已不在当前排期中，已定位到活动列表')
+    return
+  }
+  if (target.kind === 'events') {
+    reset()
+    if (target.filterKind && Object.hasOwn(kinds, target.filterKind)) kind = target.filterKind
+    render()
+    $('#cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+  if (target.kind === 'month') {
+    reset()
+    view = 'month'
+    render()
+    $('#calendar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+  if (target.kind === 'pulls') {
+    render()
+    const versions = plans[game]?.versions || []
+    const picked = target.version ? versions.find((v) => v.v === target.version) : null
+    showPulls(picked || currentPlan())
+    return
+  }
+  if (target.kind === 'stream') {
+    render()
+    showStream()
+    return
+  }
+  if (target.kind === 'codes') {
+    render()
+    showCodes()
+    return
+  }
+  if (target.kind === 'materials') {
+    render()
+    showMaterials(target.role || 'auto')
+  }
+}
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('button')
   if (!b) return

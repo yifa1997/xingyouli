@@ -557,7 +557,10 @@ def _merge_guides(primary, secondary, source=None, prefer_secondary_summary=Fals
             if not result.get("summary"):
                 result["summary"] = sec_summary
             elif prefer_secondary_summary and norm(sec_summary) not in norm(result["summary"]):
-                result["summary"] = sec_summary + " " + result["summary"]
+                if norm(result["summary"]) in norm(sec_summary):
+                    result["summary"] = sec_summary
+                else:
+                    result["summary"] = sec_summary + " " + result["summary"]
         if secondary.get("requirement") and not result.get("requirement"):
             result["requirement"] = secondary["requirement"]
 
@@ -572,9 +575,9 @@ def _merge_guides(primary, secondary, source=None, prefer_secondary_summary=Fals
                 fresh = []
                 for item in sec["items"]:
                     key = norm(item)
-                    if not key:
+                    if not key or key in existing_norms:
                         continue
-                    if any(key in old or old in key for old in existing_norms if len(old) >= 12):
+                    if len(key) >= 12 and any(key in old or old in key for old in existing_norms if len(old) >= 12):
                         continue
                     existing_norms.add(key)
                     fresh.append(item)
@@ -727,7 +730,16 @@ def enrich_from_bilibili(events, previous_events=None, fetch_fn=None, pages=3):
                 if prev_guide and (prev_guide.get("source") or {}).get("url", "").startswith(
                     "https://www.bilibili.com/opus/"
                 ):
-                    event["guide"] = _merge_guides(event.get("guide"), prev_guide, source=prev_guide["source"])
+                    has_notice_sections = bool((event.get("guide") or {}).get("sections")) and not (
+                        event.get("series") and not event.get("noticeId")
+                    )
+                    event["guide"] = _merge_guides(
+                        event.get("guide"),
+                        prev_guide,
+                        source=prev_guide["source"],
+                        prefer_secondary_summary=bool(event.get("series") and not event.get("noticeId")),
+                        merge_sections=not has_notice_sections,
+                    )
             continue
 
         detail_cache = {}
@@ -771,12 +783,16 @@ def enrich_from_bilibili(events, previous_events=None, fetch_fn=None, pages=3):
 
             for _, post_id, _ in candidates[:3]:
                 url = f"https://www.bilibili.com/opus/{post_id}"
+                has_notice_sections = bool((event.get("guide") or {}).get("sections")) and not (
+                    event.get("series") and not event.get("noticeId")
+                )
                 if prev_source.get("url") == url:
                     event["guide"] = _merge_guides(
                         event.get("guide"),
                         prev_guide,
                         source=prev_source,
                         prefer_secondary_summary=bool(event.get("series") and not event.get("noticeId")),
+                        merge_sections=not has_notice_sections,
                     )
                     break
                 try:
@@ -794,9 +810,6 @@ def enrich_from_bilibili(events, previous_events=None, fetch_fn=None, pages=3):
                 source = {"label": "B站官方动态", "url": url, "title": info["title"]}
                 if info["pics"] > 0:
                     source["pics"] = info["pics"]
-                has_notice_sections = bool((event.get("guide") or {}).get("sections")) and not (
-                    event.get("series") and not event.get("noticeId")
-                )
                 event["guide"] = _merge_guides(
                     event.get("guide"),
                     bili_guide,

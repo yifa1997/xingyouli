@@ -85,8 +85,53 @@ const site = process.argv[2] || 'http://127.0.0.1:5731/'
     await p.waitForSelector('#retry-updates', { state: 'detached' })
     await p.mouse.click(2, 2)
     assert(await p.isHidden('#updates'))
+
+    // Verify notification click-to-jump: data notification opens exact activity across games.
+    incoming.push({
+      id: 'jump-ys',
+      at: '2026-12-20T15:12:00+08:00',
+      type: 'data',
+      title: '原神活动排期更新',
+      body: '更新 2 条：详寻殊异之理、绮衣珍赏·英飒。',
+      target: { kind: 'event', game: 'ys', ids: ['ys-22044', 'ys-22053'] },
+    })
+    await p.clock.fastForward(601000)
+    await p.click('#bell')
+    await p.waitForSelector('[data-entry=jump-ys] .update-jump')
+    // Click second activity jump chip directly (绮衣珍赏·英飒) -> switches to ys and opens detail.
+    await p.locator('[data-entry=jump-ys] .update-jump').nth(1).click()
+    assert(await p.isHidden('#updates'))
+    await p.waitForSelector('#detail[open]')
+    assert.equal(await p.getAttribute('body', 'data-game'), 'ys')
+    assert.match(await p.innerText('#detail-name'), /绮衣珍赏/)
+    await p.keyboard.press('Escape')
+
+    // Even after read, clicking the main body of a data notification still jumps to the primary activity.
+    await p.click('#bell')
+    await p.waitForSelector('[data-entry=jump-ys]:not(.unread)')
+    await p.click('[data-entry=jump-ys] .update-main')
+    assert(await p.isHidden('#updates'))
+    await p.waitForSelector('#detail[open]')
+    assert.match(await p.innerText('#detail-name'), /详寻殊异之理/)
+    await p.keyboard.press('Escape')
+
+    // Curated data notification (matrix-3) switches back to ww and opens 第三周期.
+    await p.click('#bell')
+    await p.click('[data-entry=matrix-3] .update-main')
+    assert(await p.isHidden('#updates'))
+    await p.waitForSelector('#detail[open]')
+    assert.equal(await p.getAttribute('body', 'data-game'), 'ww')
+    assert.match(await p.innerText('#detail-name'), /终焉矩阵/)
+    await p.keyboard.press('Escape')
+
+    // System notification jump chip (month-view) activates calendar view.
+    await p.click('#bell')
+    await p.click('[data-entry=month-view] .update-jump')
+    assert(await p.isHidden('#updates'))
+    await p.waitForSelector('#calendar .month')
+
     assert.deepEqual(errors, [])
-    console.log('Notifications: timeline, filters, persistence, refresh, retry and mobile OK')
+    console.log('Notifications: timeline, filters, persistence, refresh, retry, click-to-jump and mobile OK')
   } finally {
     await browser.close()
   }

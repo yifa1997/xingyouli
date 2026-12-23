@@ -31,10 +31,13 @@ def rows(source, data, game):
     return result
 
 
-def summarize(source, before, after):
+def summarize_entries(source, before, after):
     for game, name in GAMES.items():
         old, new = rows(source, before, game), rows(source, after, game)
         parts = []
+        target_ids = []
+        target_version = ""
+        has_more = False
         for added, action in [(True, "新增"), (False, "更新")]:
             changed = [
                 v for k, v in new.items() if (k not in old) == added and old.get(k) != v
@@ -46,6 +49,9 @@ def summarize(source, before, after):
                     v["name"] + ("（预估）" if v.get("forecast") else "")
                     for v in changed
                 ]
+                for v in changed[:3]:
+                    if v.get("id") and v["id"] not in target_ids:
+                        target_ids.append(v["id"])
             elif source == "codes":
                 names = [v["code"] for v in changed]
             else:
@@ -53,6 +59,10 @@ def summarize(source, before, after):
                     v["v"] + ("（预估）" if v.get("isForecast") else "")
                     for v in changed
                 ]
+                if not target_version and changed:
+                    target_version = changed[0]["v"]
+            if len(names) > 3:
+                has_more = True
             examples = "、".join(dict.fromkeys(names[:3]))
             parts.append(
                 f"{action} {len(changed)} 条：{examples}"
@@ -60,7 +70,21 @@ def summarize(source, before, after):
             )
         # Retention cleanups and internal scan metadata are not announcements.
         if parts:
-            yield name + TITLES[source] + "更新", "；".join(parts) + "。"
+            if source == "events":
+                target = {"kind": "event", "game": game, "ids": target_ids[:3]}
+                if has_more:
+                    target["more"] = True
+            elif source == "codes":
+                target = {"kind": "codes", "game": game}
+            else:
+                target = {"kind": "pulls", "game": game}
+                if target_version:
+                    target["version"] = target_version
+            yield {
+                "title": name + TITLES[source] + "更新",
+                "body": "；".join(parts) + "。",
+                "target": target,
+            }
         stream = after.get("streams", {}).get(game)
         previous = before.get("streams", {}).get(game, {})
         if stream and any(
@@ -70,29 +94,42 @@ def summarize(source, before, after):
                 "%Y/%m/%d %H:%M"
             )
             version = stream.get("version", "")
-            yield (
-                f"{name} {version} 前瞻时间更新",
-                f"官方预告开播时间：{when}（北京时间）。",
-            )
+            yield {
+                "title": f"{name} {version} 前瞻时间更新",
+                "body": f"官方预告开播时间：{when}（北京时间）。",
+                "target": {"kind": "stream", "game": game},
+            }
 
 
-def changes(source, before, after):
+def summarize(source, before, after):
+    for item in summarize_entries(source, before, after):
+        yield item["title"], item["body"]
+
+
+def entries(source, before, after):
     if source in TITLES:
-        yield from summarize(source, before, after)
+        yield from summarize_entries(source, before, after)
         return
     group, game = source.split("-")
     if group == "roster" and before != after:
-        yield (
-            GAMES[game] + "养成资料更新",
-            f"现收录 {len(after['roles'])} 条角色资料、{len(after['weapons'])} 件武器。",
-        )
+        yield {
+            "title": GAMES[game] + "养成资料更新",
+            "body": f"现收录 {len(after['roles'])} 条角色资料、{len(after['weapons'])} 件武器。",
+            "target": {"kind": "materials", "game": game},
+        }
     if group == "stages":
         count = sum(before.get(k) != v for k, v in after.items())
         if count:
-            yield (
-                GAMES[game] + "高难关卡资料更新",
-                f"本次更新 {count} 期关卡资料，可在对应期次的详情中查看。",
-            )
+            yield {
+                "title": GAMES[game] + "高难关卡资料更新",
+                "body": f"本次更新 {count} 期关卡资料，可在对应期次的详情中查看。",
+                "target": {"kind": "events", "game": game, "filterKind": "challenge"},
+            }
+
+
+def changes(source, before, after):
+    for item in entries(source, before, after):
+        yield item["title"], item["body"]
 
 
 @contextmanager
@@ -117,14 +154,21 @@ def publish(temp, dest):
     temp.replace(dest)
     try:
         updates = list(
-            changes(dest.stem, json.loads(previous), json.loads(dest.read_bytes()))
+            entries(dest.stem, json.loads(previous), json.loads(dest.read_bytes()))
         )
         if not updates:
             return
         at = dt.datetime.now(CN).isoformat(timespec="seconds")
         batch = [
-            {"id": uuid4().hex, "at": at, "type": "data", "title": title, "body": body}
-            for title, body in updates
+            {
+                "id": uuid4().hex,
+                "at": at,
+                "type": "data",
+                "title": item["title"],
+                "body": item["body"],
+                **({"target": item["target"]} if item.get("target") else {}),
+            }
+            for item in updates
         ]
         log = dest.with_name("pulls.json")
         with locked(dest.parent):
