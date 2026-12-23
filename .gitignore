@@ -25,3 +25,6 @@ dist-*/
 public/assets/.pulls.lock
 public/assets/tokens/
 *.webp
+desktop/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/

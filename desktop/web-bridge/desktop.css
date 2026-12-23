@@ -1,0 +1,333 @@
+/* Desktop client enhancements (Tauri 2) — layered cleanly over public/style.css */
+
+body.is-desktop {
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.is-desktop p,
+body.is-desktop dd,
+body.is-desktop code,
+body.is-desktop .guide-text,
+body.is-desktop .code-value {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Subtle native desktop control strip inside header */
+.desktop-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  margin-left: 4px;
+  border-left: 1px solid #ffffff16;
+}
+
+.desktop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #ffffff16;
+  background: #ffffff08;
+  color: #c7d0df;
+  font-size: 12px;
+  line-height: 1;
+  transition:
+    color 0.16s,
+    background 0.16s,
+    border-color 0.16s;
+}
+
+.desktop-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.desktop-btn:hover {
+  background: #ffffff14;
+  border-color: #ffffff28;
+  color: var(--gold);
+}
+
+.desktop-btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  color: var(--gold);
+}
+
+.desktop-btn.is-syncing svg {
+  animation: desktop-spin 0.85s linear infinite;
+}
+
+@keyframes desktop-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.desktop-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.desktop-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #61d5a2;
+  box-shadow: 0 0 8px #61d5a288;
+}
+
+.desktop-dot.is-cache {
+  background: #f5d279;
+  box-shadow: 0 0 8px #f5d27988;
+}
+
+.desktop-dot.is-bundled {
+  background: #f39276;
+  box-shadow: 0 0 8px #f3927688;
+}
+
+/* Desktop settings modal */
+dialog#desktop-settings {
+  width: min(460px, 92vw);
+  max-height: 86vh;
+  padding: 0;
+  border: 1px solid #ffffff1f;
+  border-radius: 16px;
+  background: #131823;
+  color: var(--ink);
+  box-shadow: 0 24px 64px #00000099;
+}
+
+dialog#desktop-settings::backdrop {
+  background: #06080dcc;
+  backdrop-filter: blur(4px);
+}
+
+.ds-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.ds-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.ds-close:hover {
+  background: #ffffff12;
+  color: var(--ink);
+}
+
+.ds-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff06;
+  border: 1px solid #ffffff0f;
+}
+
+.ds-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ds-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ds-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #2b3344;
+  border: 1px solid #ffffff1c;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.ds-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #eef2fa;
+  transition: transform 0.18s;
+}
+
+.ds-switch[aria-checked='true'] {
+  background: color-mix(in srgb, var(--gold) 78%, #1d2638);
+  border-color: var(--gold);
+}
+
+.ds-switch[aria-checked='true']::after {
+  transform: translateX(18px);
+  background: #0d1018;
+}
+
+.ds-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0c1018;
+  border: 1px solid #ffffff10;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ds-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.ds-action-btn {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #ffffff1c;
+  background: #ffffff0a;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ds-action-btn:hover {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  color: var(--gold);
+}
+
+.ds-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #ffffff24;
+  background: #ffffff10;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+/* Compact desktop widget mode (430px floating sidebar/widget) */
+body.desktop-compact header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+body.desktop-compact .wrap {
+  width: 94%;
+}
+
+body.desktop-compact .head {
+  height: auto;
+  min-height: 54px;
+  padding: 8px 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+body.desktop-compact .brand {
+  font-size: 16px;
+}
+
+body.desktop-compact .brand img {
+  width: 24px;
+  height: 24px;
+}
+
+body.desktop-compact nav {
+  order: 3;
+  width: 100%;
+  height: 38px;
+  gap: 14px;
+  border-top: 1px solid #ffffff10;
+  padding-top: 4px;
+}
+
+body.desktop-compact nav button {
+  font-size: 13px;
+  gap: 6px;
+}
+
+body.desktop-compact nav img {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+body.desktop-compact .tools .clock,
+body.desktop-compact #github-star {
+  display: none;
+}
+
+body.desktop-compact #hero {
+  display: none;
+}
+
+body.desktop-compact .content {
+  padding-top: 10px;
+}
+
+body.desktop-compact .heading h2 {
+  font-size: 17px;
+}
+
+body.desktop-compact .desktop-controls {
+  border-left: 0;
+  margin-left: 0;
+  padding-left: 0;
+}
