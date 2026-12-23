@@ -286,6 +286,15 @@ class GuideExtractionTests(unittest.TestCase):
             with patch.object(build, "PUBLIC", source), self.assertRaises(ValueError):
                 build.build(root / "site")
 
+    def test_build_stamps_css_and_js_versions(self):
+        with TemporaryDirectory() as temp:
+            target = Path(temp) / "site"
+            build.build(target)
+            index = (target / "index.html").read_text(encoding="utf-8")
+            self.assertRegex(index, r'href="details\.css\?v=[0-9a-f]{8}"')
+            self.assertRegex(index, r'src="app\.js\?v=[0-9a-f]{8}"')
+            self.assertRegex(index, r'src="updates\.js\?v=[0-9a-f]{8}"')
+
 
 if __name__ == "__main__":
     unittest.main()

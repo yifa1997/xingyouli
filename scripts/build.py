@@ -1,6 +1,7 @@
 """Build a clean static site, excluding caches and the official-post scan ledger."""
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -41,6 +42,22 @@ HEADERS = """/*
   ! Cache-Control
   Cache-Control: public, max-age=86400
 """
+
+
+def stamp_assets(payload):
+    """Append content hashes to CSS/JS tags in index.html to avoid stale CDN/browser cache."""
+    index = payload["index.html"].decode("utf-8")
+
+    def repl(match):
+        attr, path = match.group(1), match.group(2)
+        if path in payload:
+            ver = hashlib.sha256(payload[path]).hexdigest()[:8]
+            return f'{attr}="{path}?v={ver}"'
+        return match.group(0)
+
+    payload["index.html"] = re.sub(
+        r'(href|src)="([a-zA-Z0-9_.-]+\.(?:css|js))"', repl, index
+    ).encode("utf-8")
 
 
 def build(dest):
@@ -87,6 +104,7 @@ def build(dest):
     payload["404.html"] = (
         '<!doctype html><meta charset="utf-8"><a href="/">返回星游日历</a>'.encode()
     )
+    stamp_assets(payload)
     for path, data in payload.items():
         if path.endswith(".json"):
             json.loads(data)
