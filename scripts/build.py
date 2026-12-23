@@ -69,6 +69,11 @@ def build(dest):
             if not re.fullmatch(r"(?:assets/[a-zA-Z0-9_-]+\.webp|img/orbit\.svg)", name):
                 raise ValueError("Invalid image path")
             payload[name] = (PUBLIC / name).read_bytes()
+        guide = event.get("guide")
+        if guide:
+            url = (guide.get("source") or {}).get("url")
+            if url and not url.startswith("https://"):
+                raise ValueError("Invalid guide source URL")
     for name in ("mark", "ww", "ys", "sp", "orbit"):
         path = f"img/{name}.svg"
         payload[path] = (PUBLIC / path).read_bytes()

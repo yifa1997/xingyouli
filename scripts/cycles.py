@@ -2,6 +2,8 @@
 
 import datetime as dt
 
+from guides import challenge_guide
+
 CN = dt.timezone(dt.timedelta(hours=8))
 WW = "https://www.taptap.cn/moment/877270234329779173"
 MATRIX = "https://www.taptap.cn/moment/883310811454376488"
@@ -58,6 +60,9 @@ def challenges(now):
         }
         if end_estimated:
             row["endEstimated"] = True
+        guide = challenge_guide(game, key, sub)
+        if guide:
+            row["guide"] = guide
         events.append(row)
 
     for key, name, start, days, sub, reward, duration in [

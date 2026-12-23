@@ -470,6 +470,9 @@ function card(e, i) {
     (e.kind === 'role'
       ? action('materials', e.sub.includes('自选') ? 'auto' : e.name, icons('book-open') + '材料')
       : '') +
+    (!e.series && !['role', 'weapon'].includes(e.kind) && e.guide
+      ? action('detail', e.id, icons('book-open') + '玩法说明', 'class="guide-trigger"')
+      : '') +
     (!e.sub.includes('自选') ? guides(e) : '') +
     '</div>' +
     '</article>'
@@ -599,6 +602,130 @@ function renderList() {
   document.querySelectorAll('img[data-src]').forEach((el) => lazy.observe(el))
   tick()
 }
+const safeHref = (url) => (typeof url === 'string' && url.startsWith('https://') ? url : '')
+function renderGuideSection(sec) {
+  return (
+    '<div class="guide-section">' +
+    (sec.title ? '<h4>' + esc(sec.title) + '</h4>' : '') +
+    '<ul>' +
+    sec.items.map((item) => '<li>' + esc(item) + '</li>').join('') +
+    '</ul></div>'
+  )
+}
+function renderGuideSource(source) {
+  const href = safeHref(source?.url)
+  if (!href) return ''
+  const label = source.label || '官方动态'
+  const extra = source.pics ? ' · 含 ' + source.pics + ' 张官方图文' : ''
+  return (
+    '<div class="guide-source"><a href="' +
+    esc(href) +
+    '" target="_blank" rel="noopener noreferrer">' +
+    esc(label + extra) +
+    icons('external-link') +
+    '</a></div>'
+  )
+}
+function renderGuide(e) {
+  const g = e.guide
+  if (!g) return ''
+  const sections = Array.isArray(g.sections) ? g.sections.filter((s) => s?.items?.length) : []
+  const reqHtml = g.requirement
+    ? '<div class="guide-req"><b>参与条件</b><span>' + esc(g.requirement) + '</span></div>'
+    : ''
+  const sumHtml = g.summary ? '<p class="guide-summary">' + esc(g.summary) + '</p>' : ''
+  const srcHtml = renderGuideSource(g.source)
+  if (!reqHtml && !sumHtml && !sections.length && !srcHtml) return ''
+
+  const badge =
+    g.source?.label === 'B站官方动态'
+      ? '官方动态'
+      : e.series && !e.noticeId
+        ? '模式规则'
+        : '官方说明'
+
+  if (e.series) {
+    return (
+      '<details class="gameplay challenge-guide"><summary><span class="guide-head">' +
+      icons('book-open') +
+      '<b>玩法说明</b><small>' +
+      badge +
+      '</small></span>' +
+      icons('chevron-down') +
+      '</summary><div class="guide-body">' +
+      reqHtml +
+      sumHtml +
+      sections.map(renderGuideSection).join('') +
+      srcHtml +
+      '</div></details>'
+    )
+  }
+
+  if (e.kind === 'role' || e.kind === 'weapon') {
+    const more = reqHtml + sections.map(renderGuideSection).join('')
+    return (
+      '<div class="gameplay banner-guide"><div class="guide-head">' +
+      icons('book-open') +
+      '<b>卡池说明</b><small>' +
+      badge +
+      '</small></div>' +
+      sumHtml +
+      (more
+        ? '<details class="guide-more"><summary>查看开放条件与详细规则' +
+          icons('chevron-down') +
+          '</summary><div class="guide-more-body">' +
+          more +
+          '</div></details>'
+        : '') +
+      srcHtml +
+      '</div>'
+    )
+  }
+
+  const heading = e.kind === 'gift' ? '活动与领取说明' : '玩法说明'
+  const totalItems = sections.reduce((sum, s) => sum + s.items.length, 0)
+  const totalChars = sections.reduce((sum, s) => sum + s.items.join('').length, 0)
+  let bodyHtml = ''
+  if (sections.length <= 2 && totalItems <= 5 && totalChars <= 460) {
+    bodyHtml = sections.map(renderGuideSection).join('')
+  } else if (sections.length) {
+    const first = sections[0]
+    const firstChars = first.items.join('').length
+    const splitFirst = first.items.length > 4 || firstChars > 420
+    const visibleFirst = splitFirst ? { ...first, items: first.items.slice(0, 3) } : first
+    const restSections = [
+      ...(splitFirst ? [{ title: '', items: first.items.slice(3) }] : []),
+      ...sections.slice(1),
+    ]
+    const restTitles = restSections.map((s) => s.title).filter(Boolean)
+    const restCount = restSections.reduce((sum, s) => sum + s.items.length, 0)
+    const moreHint = restTitles.length ? restTitles.slice(0, 2).join('、') : '余下 ' + restCount + ' 条'
+    bodyHtml =
+      renderGuideSection(visibleFirst) +
+      '<details class="guide-more"><summary>展开完整详细介绍（' +
+      esc(moreHint) +
+      '）' +
+      icons('chevron-down') +
+      '</summary><div class="guide-more-body">' +
+      restSections.map(renderGuideSection).join('') +
+      '</div></details>'
+  }
+
+  return (
+    '<div class="gameplay"><div class="guide-head">' +
+    icons('book-open') +
+    '<b>' +
+    heading +
+    '</b><small>' +
+    badge +
+    '</small></div>' +
+    reqHtml +
+    sumHtml +
+    bodyHtml +
+    srcHtml +
+    '</div>'
+  )
+}
 function showDetail(id, switching = false) {
   const e = events.find((e) => e.id === id),
     d = $('#detail')
@@ -611,6 +738,7 @@ function showDetail(id, switching = false) {
   const preferredTab = switching ? d.querySelector('[data-stage][aria-pressed=true]')?.textContent : null
   opened = id
   d.classList.toggle('battle', !!e.series)
+  d.classList.toggle('has-guide', !e.series && !!e.guide)
   const live = state(e) === 'live'
   const notes = {
     'ww-50926':
@@ -618,6 +746,7 @@ function showDetail(id, switching = false) {
     'ww-50905': '五星共鸣者「秧秧・玄翎」的唤取概率提升。同期四星角色为丹瑾、白芷和渊武。',
     'sp-34': '行令购买提前一小时关闭，请在 02:59:59 前完成购买。',
   }
+  const guideHtml = renderGuide(e)
   d.innerHTML =
     action('close', 1, icons('x'), 'aria-label="关闭" class="close"') +
     (e.series ? '' : e.hero ? heroArt(e) : e.img ? '<img src="' + e.img + '" alt="">' : '') +
@@ -646,7 +775,12 @@ function showDetail(id, switching = false) {
     (e.end % 60 === 59 ? ':59' : '') +
     '</span></p>' +
     (e.series
-      ? '<div class="inside">' + reward(e) + guides(e) + '</div><div id="stages">正在读取关卡…</div>'
+      ? '<div class="inside">' +
+        reward(e) +
+        guides(e) +
+        '</div>' +
+        guideHtml +
+        '<div id="stages">正在读取关卡…</div>'
       : '') +
     (e.series
       ? '<p class="cycle-note"><b>' +
@@ -660,16 +794,16 @@ function showDetail(id, switching = false) {
         icons('external-link') +
         '</a></p>'
       : '') +
-    (notes[id] ? '<p>' + notes[id] + '</p>' : '') +
-    (e.series
-      ? ''
-      : '<div class="inside">' +
+    (!e.series
+      ? '<div class="inside">' +
         reward(e) +
         guides(e) +
         (e.kind === 'role'
           ? action('materials', e.sub.includes('自选') ? 'auto' : e.name, icons('book-open') + '养成材料')
           : '') +
-        '</div>') +
+        '</div>' +
+        (guideHtml || (notes[id] ? '<p>' + notes[id] + '</p>' : ''))
+      : '') +
     '<small>以上均为北京时间，以游戏内公告为准。</small><div class="actions">' +
     favorite(e, true) +
     action('export', id, icons('calendar-plus') + '导出日历') +

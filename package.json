@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node scripts/check.cjs && node scripts/updates-test.cjs && node scripts/planner-test.cjs && node scripts/clock-test.cjs && node scripts/month-test.cjs"
+    "test": "node scripts/check.cjs && node scripts/updates-test.cjs && node scripts/planner-test.cjs && node scripts/clock-test.cjs && node scripts/month-test.cjs && node scripts/guide-test.cjs"
   },
   "devDependencies": {
     "lucide-static": "^1.94.0",

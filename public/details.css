@@ -645,3 +645,192 @@
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+
+/* Activity gameplay instructions */
+#detail.has-guide {
+  width: min(580px, 94%);
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#detail.has-guide .close {
+  position: sticky;
+  top: 10px;
+  margin: 0 10px -32px auto;
+  transform: translateY(10px);
+  background: #0d1017d9;
+  border: 1px solid #ffffff24;
+  z-index: 3;
+}
+.gameplay {
+  margin: 14px 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #ffffff14;
+  background: #060a1345;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #cdd5e3;
+}
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.guide-head svg {
+  width: 16px;
+  height: 16px;
+}
+.guide-head b {
+  font-weight: 600;
+}
+.guide-head small {
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 13%, transparent);
+}
+.guide-req {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 7%, #0b101b);
+  border: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #dce3ef;
+}
+.guide-req b {
+  flex: none;
+  color: var(--gold);
+  font-weight: 600;
+}
+#detail .guide-summary {
+  margin: 10px 0 0;
+  color: #dde4f0;
+  line-height: 1.7;
+}
+.guide-section {
+  margin-top: 11px;
+}
+.guide-section h4 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.guide-section ul {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+}
+.guide-section li {
+  margin: 4px 0;
+}
+.guide-section li::marker {
+  color: color-mix(in srgb, var(--gold) 65%, transparent);
+}
+.guide-more {
+  margin: 10px 0 0;
+  color: inherit;
+}
+.guide-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  list-style: none;
+}
+.guide-more summary::-webkit-details-marker {
+  display: none;
+}
+.guide-more summary svg,
+.challenge-guide > summary > svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.16s;
+}
+.guide-more[open] > summary svg,
+.challenge-guide[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.guide-more-body {
+  padding-top: 2px;
+}
+.guide-source {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #ffffff10;
+  display: flex;
+  justify-content: flex-end;
+}
+.guide-source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #a1cdfb;
+}
+.guide-source a:hover {
+  color: var(--gold);
+}
+.guide-source svg {
+  width: 14px;
+  height: 14px;
+}
+.gameplay.challenge-guide {
+  padding: 0;
+  margin: 0 0 14px;
+}
+.challenge-guide > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 11px 14px;
+  list-style: none;
+  color: var(--muted);
+}
+.challenge-guide > summary::-webkit-details-marker {
+  display: none;
+}
+.challenge-guide > summary:hover {
+  color: var(--gold);
+}
+.challenge-guide .guide-body {
+  padding: 0 14px 13px;
+  border-top: 1px solid #ffffff0f;
+}
+.row-extra .guide-trigger {
+  color: var(--gold);
+}
+@media (max-width: 580px) {
+  .gameplay {
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .guide-req {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .challenge-guide > summary {
+    padding: 10px 12px;
+  }
+  .challenge-guide .guide-body {
+    padding: 0 12px 12px;
+  }
+}

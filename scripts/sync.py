@@ -15,6 +15,12 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 from cycles import merge_challenges
+from guides import (
+    enrich_from_bilibili,
+    extract_notice_guide,
+    extract_overview_blurbs,
+    norm,
+)
 from updates import publish
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,7 +80,7 @@ def reward_text(body):
     return "、".join(f"{n} ×{v:,}" for n, v in quantities.items())
 
 
-def record(game, key, kind, name, sub, url, span, versions, body):
+def record(game, key, kind, name, sub, url, span, versions, body, guide=None):
     a, b = span
     estimate = a in versions
     if not estimate and not re.fullmatch(DATE, a):
@@ -85,7 +91,7 @@ def record(game, key, kind, name, sub, url, span, versions, body):
         return
     if not str(key).isdigit():
         return
-    return {
+    row = {
         "id": game + "-" + str(key),
         "game": game,
         "kind": kind,
@@ -97,16 +103,23 @@ def record(game, key, kind, name, sub, url, span, versions, body):
         "reward": reward_text(body) if kind in {"double", "event", "gift"} else "",
         "url": url,
     }
+    if guide:
+        row["guide"] = guide
+    return row
 
 
 def wuwa():
     data = fetch(WW)
     versions = {"3.8版本更新后": stamp("2026/11/12 11:00")}
+    blurbs = {}
     for n in data["game"]:
-        ver = re.search(r"(\d+\.\d+)版本", n["tabTitle"])
+        tab_title = plain(n["tabTitle"])
+        ver = re.search(r"(\d+\.\d+)版本", tab_title)
         match = SPAN.search(plain(n["content"]))
         if ver and match and "更新维护时间" in plain(n["content"]):
             versions[ver[1] + "版本更新后"] = stamp(match[2])
+        if "内容说明" in tab_title:
+            blurbs.update(extract_overview_blurbs(n["content"]))
     for n in data["recommend"] + data["game"] + data["activity"]:
         title, body = plain(n["tabTitle"]), plain(n["content"])
         match = SPAN.search(body)
@@ -148,6 +161,18 @@ def wuwa():
             continue
         else:
             kind = "event"
+        guide = extract_notice_guide("ww", kind, name.strip(), n["content"])
+        blurb = blurbs.get(norm(name))
+        if blurb:
+            existing = {
+                norm(item)
+                for sec in (guide or {}).get("sections", [])
+                for item in sec.get("items", [])
+            }
+            if not guide:
+                guide = {"summary": blurb}
+            elif not guide.get("summary") and norm(blurb) not in existing:
+                guide["summary"] = blurb
         yield record(
             "ww",
             n["id"],
@@ -158,6 +183,7 @@ def wuwa():
             match.groups(),
             versions,
             body,
+            guide=guide,
         )
 
 
@@ -200,6 +226,7 @@ def genshin():
             sub = sub.replace("活动：", "").strip("：")
             if len(sub) > 14:
                 sub = "限时奖励"
+        guide = extract_notice_guide("ys", kind, name.strip(), n["content"])
         yield record(
             "ys",
             n["ann_id"],
@@ -210,6 +237,7 @@ def genshin():
             match.groups(),
             versions,
             body,
+            guide=guide,
         )
 
 
@@ -243,8 +271,24 @@ def silver():
                     kind = "gift"
             else:
                 continue
+            guide = extract_notice_guide(
+                "sp",
+                kind,
+                name.strip(),
+                n["content"],
+                official_url="https://silverpalace.leyuansu.com/zh-cn/news",
+            )
             yield record(
-                "sp", n["id"], kind, name, sub, n["cover"], span, versions, body
+                "sp",
+                n["id"],
+                kind,
+                name,
+                sub,
+                n["cover"],
+                span,
+                versions,
+                body,
+                guide=guide,
             )
 
 
@@ -344,9 +388,11 @@ def main():
         except Exception:  # noqa: BLE001 - isolate upstream failures by game
             traceback.print_exc()
             failed.append(game)
+    previous_events = list(old.get("events", []))
     old["events"] = merge_challenges(
         [e for e in saved.values() if e["end"] > now - 60 * 86400], now
     )
+    enrich_from_bilibili(old["events"], previous_events=previous_events, fetch_fn=fetch)
     temp = OUT / "events.tmp"
     temp.write_text(
         json.dumps(old, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
